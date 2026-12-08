@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls
 import Quickshell
-import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Styles.js" as Styles
 
@@ -291,9 +291,9 @@ Item {
 
   // PanelSlider takes its colors from a bar object.
   readonly property QtObject sliderBar: QtObject {
-    readonly property color foreground: Color.foreground
-    readonly property color background: Color.background
-    readonly property color urgent: Color.urgent
+    readonly property color foreground: Commons.Color.foreground
+    readonly property color background: Commons.Color.background
+    readonly property color urgent: Commons.Color.urgent
     readonly property string fontFamily: Style.font.family
     readonly property string position: "top"
     readonly property bool vertical: false
@@ -303,7 +303,7 @@ Item {
   component SectionLabel: PanelSectionHeader {
     width: parent ? parent.width : 0
     topPadding: 10
-    foreground: Color.foreground
+    foreground: Commons.Color.foreground
     fontFamily: Style.font.family
   }
 
@@ -311,7 +311,7 @@ Item {
     width: parent ? parent.width : 0
     wrapMode: Text.WordWrap
     textFormat: Text.PlainText
-    color: Color.foreground
+    color: Commons.Color.foreground
     opacity: 0.55
     font.family: Style.font.family
     font.pixelSize: Style.font.caption
@@ -332,7 +332,7 @@ Item {
         id: rowLabel
         textFormat: Text.PlainText
         text: sliderRow.label
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: Style.font.family
         font.pixelSize: Style.font.body
       }
@@ -340,7 +340,7 @@ Item {
         anchors.right: parent.right
         textFormat: Text.PlainText
         text: Math.round(slider.dragging ? slider.liveValue : (root.settings[sliderRow.key] || 0)) + " px"
-        color: Color.foreground
+        color: Commons.Color.foreground
         opacity: 0.6
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
@@ -366,7 +366,7 @@ Item {
   FloatingWindow {
     id: window
     title: "Title Bars"
-    color: Color.background
+    color: Commons.Color.background
     implicitWidth: 820
     implicitHeight: 660
     minimumSize: Qt.size(720, 560)
@@ -386,7 +386,7 @@ Item {
         id: previewArea
         width: parent.width
         height: 196
-        color: Color.background
+        color: Commons.Color.background
         clip: true
 
         // A soft backdrop in the theme's colors, so the windows read like a desktop.
@@ -394,8 +394,8 @@ Item {
           anchors.fill: parent
           gradient: Gradient {
             orientation: Gradient.Horizontal
-            GradientStop { position: 0.0; color: Qt.darker(Color.accent, 2.4) }
-            GradientStop { position: 1.0; color: Qt.darker(Color.accent, 1.3) }
+            GradientStop { position: 0.0; color: Qt.darker(Commons.Color.accent, 2.4) }
+            GradientStop { position: 1.0; color: Qt.darker(Commons.Color.accent, 1.3) }
           }
         }
 
@@ -505,7 +505,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             textFormat: Text.PlainText
             text: root.settings.enabled !== false ? "Title bars on" : "Title bars off"
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: Style.font.family
             font.pixelSize: Style.font.body
           }
@@ -528,7 +528,7 @@ Item {
         anchors.left: nav.right
         anchors.leftMargin: 14
         width: 1
-        color: Color.foreground
+        color: Commons.Color.foreground
         opacity: 0.1
       }
 
@@ -557,9 +557,9 @@ Item {
             visible: root.needsSetup || root.settingUp || root.unsupported || root.problem !== ""
             width: parent.width
             height: setupColumn.implicitHeight + 24
-            color: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.1)
+            color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.1)
             border.width: 1
-            border.color: Color.accent
+            border.color: Commons.Color.accent
 
             Column {
               id: setupColumn
@@ -576,7 +576,7 @@ Item {
                   : root.problem !== "" ? root.problem
                   : root.unsupported ? "This Title Bars release doesn't support your Hyprland version yet. Update the plugin with omarchy plugin update marcho78.titlebars; your previous build keeps working until you log out."
                   : "Title bars aren't set up yet. Setup builds the hyprbars plugin for your Hyprland version and adds it to your Hyprland config."
-                color: Color.foreground
+                color: Commons.Color.foreground
                 font.family: Style.font.family
                 font.pixelSize: Style.font.body
               }
@@ -652,7 +652,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     textFormat: Text.PlainText
                     text: parent.modelData.label
-                    color: Color.foreground
+                    color: Commons.Color.foreground
                     font.family: Style.font.family
                     font.pixelSize: Style.font.body
                   }

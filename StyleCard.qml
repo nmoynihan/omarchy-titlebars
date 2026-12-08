@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "Styles.js" as Styles
 
 // One choice on the Buttons page: the three buttons drawn in a style. Styles
@@ -18,7 +19,7 @@ Item {
   implicitWidth: 100
   implicitHeight: 68
 
-  readonly property color foreground: Color.foreground
+  readonly property color foreground: Commons.Color.foreground
   readonly property var sample: {
     var copy = JSON.parse(JSON.stringify(settings))
     copy.style = styleId
@@ -31,7 +32,7 @@ Item {
     radius: Style.cornerRadius
     color: hover.hovered ? Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.06) : "transparent"
     border.width: root.selected ? 2 : 1
-    border.color: root.selected ? Color.accent : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, hover.hovered ? 0.35 : 0.14)
+    border.color: root.selected ? Commons.Color.accent : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, hover.hovered ? 0.35 : 0.14)
   }
 
   Rectangle {
@@ -39,7 +40,7 @@ Item {
     y: 8
     width: parent.width - 16
     height: 24
-    color: root.colors.bar || Color.background
+    color: root.colors.bar || Commons.Color.background
 
     Row {
       anchors.centerIn: parent
@@ -77,7 +78,7 @@ Item {
     anchors.bottomMargin: 8
     textFormat: Text.PlainText
     text: root.label
-    color: root.selected ? Color.accent : root.foreground
+    color: root.selected ? Commons.Color.accent : root.foreground
     font.family: Style.font.family
     font.pixelSize: Style.font.caption
   }

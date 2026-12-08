@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // One title bar color: a theme swatch, which keeps following the theme, or a
@@ -19,7 +20,7 @@ Item {
   signal pickerToggled()
 
   readonly property bool isHex: value.charAt(0) === "#"
-  readonly property color foreground: Color.foreground
+  readonly property color foreground: Commons.Color.foreground
   property string hoveredRole: ""
 
   implicitHeight: column.implicitHeight
@@ -73,7 +74,7 @@ Item {
           radius: 9
           color: "#" + root.palette[modelData]
           border.width: chosen ? 2 : 1
-          border.color: chosen ? Color.accent : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, swatchHover.hovered ? 0.6 : 0.2)
+          border.color: chosen ? Commons.Color.accent : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, swatchHover.hovered ? 0.6 : 0.2)
 
           HoverHandler {
             id: swatchHover
@@ -113,7 +114,7 @@ Item {
           radius: 9
           color: "transparent"
           border.width: root.isHex || root.pickerOpen ? 2 : 1
-          border.color: root.isHex || root.pickerOpen ? Color.accent : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, customHover.hovered ? 0.6 : 0.2)
+          border.color: root.isHex || root.pickerOpen ? Commons.Color.accent : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, customHover.hovered ? 0.6 : 0.2)
         }
 
         HoverHandler {

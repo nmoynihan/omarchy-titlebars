@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Visual color picker: a saturation/brightness square, a hue strip, a live
@@ -19,7 +20,7 @@ Column {
   property bool dragging: false
   property bool canEyedrop: false
 
-  readonly property color foreground: Color.foreground
+  readonly property color foreground: Commons.Color.foreground
   readonly property color chosen: Qt.hsva(hue, sat, val, 1)
 
   spacing: 10

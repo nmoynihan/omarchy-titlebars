@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 // A mock window with its title bar drawn the way hyprbars will draw it for the
 // current settings: same geometry, colors, glyphs, and hover behavior.
@@ -16,7 +16,7 @@ Item {
   property var lines: []
 
   readonly property int borderWidth: 2
-  readonly property color borderColor: active ? Color.accent : "#aa595959"
+  readonly property color borderColor: active ? Commons.Color.accent : "#aa595959"
   readonly property bool barShown: settings.enabled !== false
   readonly property int barHeight: barShown ? settings.barHeight || 0 : 0
   readonly property bool wrapBar: settings.borderAroundBar !== false
@@ -32,7 +32,7 @@ Item {
     id: frame
     anchors.fill: parent
     anchors.topMargin: root.wrapBar ? 0 : root.barHeight
-    color: root.palette.background ? "#" + root.palette.background : Color.background
+    color: root.palette.background ? "#" + root.palette.background : Commons.Color.background
     border.width: root.borderWidth
     border.color: root.borderColor
 
@@ -51,7 +51,7 @@ Item {
           elide: Text.ElideRight
           textFormat: Text.PlainText
           text: modelData.text
-          color: modelData.accent ? Color.accent : (root.palette.foreground ? "#" + root.palette.foreground : Color.foreground)
+          color: modelData.accent ? Commons.Color.accent : (root.palette.foreground ? "#" + root.palette.foreground : Commons.Color.foreground)
           opacity: modelData.dim ? 0.55 : 0.9
           font.family: "monospace"
           font.pixelSize: 10
@@ -67,7 +67,7 @@ Item {
     y: root.wrapBar ? root.borderWidth : 0
     width: root.wrapBar ? root.width - 2 * root.borderWidth : root.width
     height: root.barHeight
-    color: root.colors.bar || Color.background
+    color: root.colors.bar || Commons.Color.background
     clip: true
 
     Text {
@@ -76,7 +76,7 @@ Item {
       textFormat: Text.PlainText
       text: root.title
       elide: Text.ElideRight
-      color: (root.active || !root.settings.dimInactive ? root.colors.title : root.colors.titleInactive) || Color.foreground
+      color: (root.active || !root.settings.dimInactive ? root.colors.title : root.colors.titleInactive) || Commons.Color.foreground
       font.family: root.settings.titleFont || "monospace"
       font.pixelSize: root.settings.titleSize || 12
       font.weight: root.weights[root.settings.titleWeight] || Font.Normal
